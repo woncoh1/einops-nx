@@ -3,5 +3,6 @@
 /cover/
 /doc/
 /erl_crash.dump
+/einops-*.tar
 *.ez
 __pycache__/

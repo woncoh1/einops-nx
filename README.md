@@ -1,7 +1,8 @@
 # Einops for Nx
 
 Four operations, ordinary Nx tensors, one shared transformation pipeline.
-This is an unpublished implementation draft, not an existing Hex release.
+Version `0.1.0` is being prepared for its first Hex release. It is not yet
+published; use a Git or local path dependency while the release is reviewed.
 
 **Validation status:** 692 tests and 4 doctests passed on Elixir 1.20.5,
 Erlang/OTP 29.1.3, and Nx 1.0.0, with warnings treated as errors.
@@ -9,10 +10,47 @@ The suite checks all four operations against Python einops, including the
 original 67 value fixtures, compiled execution, and numerical gradient
 references. See [TESTING.md](TESTING.md) for the coverage and compatibility limits.
 
-## Get started
+## Installation
 
 Requires Elixir 1.17 or later within 1.x, and Nx 1.0.x.
 Nx is the only runtime dependency; the tests use the built-in ExUnit framework.
+
+Add a Git dependency to your project's `mix.exs`:
+
+```elixir
+{:einops, github: "woncoh1/einops-nx", branch: "main"}
+```
+
+For a local checkout, use a path dependency instead:
+
+```elixir
+{:einops, path: "../einops-nx"}
+```
+
+Then fetch dependencies from that project's root:
+
+```sh
+mise exec -- mix deps.get
+```
+
+For reproducible Git installs, replace `branch: "main"` with `ref:` pointing to
+a reviewed commit.
+
+### Planned Hex installation
+
+Once `einops` version `0.1.0` has been published to Hex, its dependency entry will
+be:
+
+```elixir
+{:einops, "~> 0.1.0"}
+```
+
+The package and application name are `einops`; the public module is `Einops`.
+See the [changelog](CHANGELOG.md) for the planned initial release.
+
+## Development
+
+From a checkout of this repository:
 
 ```sh
 cd einops-nx
@@ -23,15 +61,12 @@ mise exec -- mix test --warnings-as-errors
 mise exec -- mix run examples/quickstart.exs
 ```
 
-From another Mix project, use a local path dependency:
-
-```elixir
-{:einops, path: "../einops-nx"}
-```
-
 `mise.toml` selects Elixir 1.20.5 and OTP 29; `mix.lock` records the dependency
 versions used for development. The tests use `Nx.BinaryBackend` and
 `Nx.Defn.Evaluator`, with no native compiler installation required.
+ExDoc is a development dependency for building the documentation. The
+[release preflight](TESTING.md#release-preflight) also checks the generated docs
+and the local Hex package archive.
 
 ## API
 
@@ -202,7 +237,8 @@ and during tracing for compiled calls.
 
 ## Deliberate boundaries
 
-This draft is an einops-inspired subset, not full Python einops compatibility.
+This library implements an einops-inspired subset, not full Python einops
+compatibility.
 No `einsum`, packing, Axon adapters, callbacks, nested/empty groups, arithmetic
 expressions, tensor-list inputs, or anonymous numeric factors other than `1`.
 Use `ph: 2` instead of writing `(h 2)`. There is no custom reduction callback.
@@ -215,7 +251,10 @@ scalars and ellipses representing zero dimensions are supported and tested.
 EXLA and Torchx are not dependencies and have not been validated here. Backend
 support and supported dtypes ultimately depend on the Nx operations used.
 The verified results apply to `Nx.BinaryBackend` and `Nx.Defn.Evaluator`.
-Hex package naming, metadata, and release review remain publication decisions.
+
+## License
+
+Licensed under the [MIT license](https://github.com/woncoh1/einops-nx/blob/main/LICENSE).
 
 ## Acknowledgments
 
