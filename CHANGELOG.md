@@ -1,9 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 — 2026-12-03
 
-The initial Hex release is being prepared. This entry describes the release
-candidate; the package has not been published and no release date is assigned.
+Initial release.
 
 ### Added
 
@@ -18,8 +17,7 @@ candidate; the package has not been published and no release date is assigned.
   shape, supplied lengths, and reason.
 - Independent Python einops references for values, shape metadata, and
   numerical gradients; strict formatting, compilation, and test checks.
-- ExDoc documentation and metadata for the planned MIT-licensed `einops`
-  package.
+- ExDoc documentation and package metadata for `einops` under the MIT license.
 
 ### Compatibility
 

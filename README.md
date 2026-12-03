@@ -1,8 +1,10 @@
 # Einops for Nx
 
 Four operations, ordinary Nx tensors, one shared transformation pipeline.
-Version `0.1.0` is being prepared for its first Hex release. It is not yet
-published; use a Git or local path dependency while the release is reviewed.
+
+[Hex package](https://hex.pm/packages/einops) ·
+[API documentation](https://hexdocs.pm/einops/0.1.0/) ·
+[Changelog](CHANGELOG.md)
 
 **Validation status:** 692 tests and 4 doctests passed on Elixir 1.20.5,
 Erlang/OTP 29.1.3, and Nx 1.0.0, with warnings treated as errors.
@@ -15,16 +17,10 @@ references. See [TESTING.md](TESTING.md) for the coverage and compatibility limi
 Requires Elixir 1.17 or later within 1.x, and Nx 1.0.x.
 Nx is the only runtime dependency; the tests use the built-in ExUnit framework.
 
-Add a Git dependency to your project's `mix.exs`:
+Add the Hex dependency to your project's `mix.exs`:
 
 ```elixir
-{:einops, github: "woncoh1/einops-nx", branch: "main"}
-```
-
-For a local checkout, use a path dependency instead:
-
-```elixir
-{:einops, path: "../einops-nx"}
+{:einops, "~> 0.1.0"}
 ```
 
 Then fetch dependencies from that project's root:
@@ -33,20 +29,21 @@ Then fetch dependencies from that project's root:
 mise exec -- mix deps.get
 ```
 
-For reproducible Git installs, replace `branch: "main"` with `ref:` pointing to
-a reviewed commit.
+The package and application name are `einops`; the public module is `Einops`.
 
-### Planned Hex installation
+### Source installations
 
-Once `einops` version `0.1.0` has been published to Hex, its dependency entry will
-be:
+To use the same release directly from Git, pin its tag:
 
 ```elixir
-{:einops, "~> 0.1.0"}
+{:einops, github: "woncoh1/einops-nx", tag: "v0.1.0"}
 ```
 
-The package and application name are `einops`; the public module is `Einops`.
-See the [changelog](CHANGELOG.md) for the planned initial release.
+For a local checkout, use a path dependency:
+
+```elixir
+{:einops, path: "../einops-nx"}
+```
 
 ## Development
 
