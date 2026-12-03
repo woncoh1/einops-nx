@@ -8,7 +8,7 @@ errors also passed.
 
 The verification used Linux x86_64, Elixir/Mix 1.20.5 compiled for OTP 29,
 Erlang/OTP 29.1.3, Nx 1.0.0, complex 1.0.0, and telemetry 1.4.3. The toolchain
-matches `mise.toml`, and all dependency versions match `mix.lock`.
+matches `mise.toml`, and these core dependency versions match `mix.lock`.
 The suite explicitly selects `Nx.BinaryBackend` and `Nx.Defn.Evaluator`.
 EXLA, Torchx, and other native compiler/backend combinations were not tested.
 
@@ -16,23 +16,29 @@ Python einops 0.8.2 and NumPy 2.3.5 generated the independent oracles. All four
 fixture files reproduced byte-for-byte after formatting. The original 67-case
 fixture file is unchanged.
 
-In this verification environment, the Hex registry connection failed. The
+During this correctness verification, the Hex registry connection failed. The
 three locked dependency archives were downloaded from Hex's CDN, their inner
 and outer checksums were checked against `mix.lock`, and Mix reported each
 dependency as `ok`. No dependency source or lockfile changes were needed.
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and
-pull request. Its single job, **Format, compile, and test**, uses Ubuntu 24.04,
-`actions/checkout@v7`, and `erlef/setup-beam@v1` to install the Elixir 1.20.5 / OTP
-29 toolchain. Keep the workflow's version inputs aligned with `mise.toml`.
+[`.github/workflows/ci.yml`](https://github.com/woncoh1/einops-nx/blob/main/.github/workflows/ci.yml)
+runs on every push and pull request. Its single **Format, compile, and test**
+job uses Ubuntu 24.04, `actions/checkout@v7`, and `erlef/setup-beam@v1` to install
+the Elixir 1.20.5 / OTP 29 toolchain. Keep the workflow's version inputs aligned
+with `mise.toml`.
 
 The job fetches dependencies with `mix deps.get --check-locked`, then checks
 formatting, compiles with warnings treated as errors, and runs ExUnit with
-warnings treated as errors. `MIX_ENV=test` applies to every step so the explicit
+warnings treated as errors. These steps use `MIX_ENV=test`, so the explicit
 compilation check covers the same environment as the tests. No Python or native
 backend installation is needed.
+
+After the tests, **Build documentation** switches to `MIX_ENV=dev`, fetches the
+locked development dependencies, and runs `mix docs --warnings-as-errors`.
+**Build Hex package** then runs `mix hex.build` to validate and create the local
+package archive. These checks are part of the same required job.
 
 After a successful run, select **Format, compile, and test** as a required status
 check in the ruleset or branch protection rule for `main`. Keep this job name
@@ -54,6 +60,36 @@ mise exec -- mix test --warnings-as-errors --seed 0
 Python is not needed to run the Elixir suite: expected outputs and gradients
 are committed as Elixir literals. Add `--trace` to the test command for
 individual test names.
+
+## Release preflight
+
+Version `0.1.0` is prepared locally before publication. With the default Mix
+environment (`dev`), run these checks from the repository root:
+
+```sh
+mise exec -- mix deps.get
+mise exec -- mix format --check-formatted
+mise exec -- mix compile --force --warnings-as-errors
+mise exec -- mix test --warnings-as-errors --seed 0
+mise exec -- mix docs --warnings-as-errors
+mise exec -- mix hex.build
+```
+
+ExDoc is a development-only dependency. If your shell sets `MIX_ENV=test` or
+`MIX_ENV=prod`, clear that override before the documentation and package checks.
+`mix test` selects the test environment automatically when no override is set.
+
+Review `doc/index.html` for the README, public API, changelog, and testing guide.
+Inspect the generated `einops-0.1.0.tar` archive to confirm the package name,
+version, MIT license, Nx dependency, source files, documentation, and quickstart
+example. `mix hex.build` creates a local archive without publishing it.
+
+Keep the changelog's `0.1.0` entry marked unreleased and the README's Hex
+installation example conditional until publication succeeds. Package building,
+release tagging, and Hex publication are separate steps; these preflight
+commands perform the checks and build only.
+Documentation source links target the planned `v0.1.0` tag and become available
+when that tag is created.
 
 ## Python value and shape coverage
 

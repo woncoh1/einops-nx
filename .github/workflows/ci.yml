@@ -43,3 +43,13 @@ jobs:
 
       - name: Run ExUnit tests
         run: mix test --warnings-as-errors
+
+      - name: Build documentation
+        env:
+          MIX_ENV: dev
+        run: |
+          mix deps.get --check-locked
+          mix docs --warnings-as-errors
+
+      - name: Build Hex package
+        run: mix hex.build
