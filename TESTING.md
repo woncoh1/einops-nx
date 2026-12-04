@@ -63,8 +63,8 @@ individual test names.
 
 ## Release preflight
 
-Version `0.1.0` is prepared locally before publication. With the default Mix
-environment (`dev`), run these checks from the repository root:
+Before each release, use the default Mix environment (`dev`) and run these
+checks from the repository root:
 
 ```sh
 mise exec -- mix deps.get
@@ -73,6 +73,7 @@ mise exec -- mix compile --force --warnings-as-errors
 mise exec -- mix test --warnings-as-errors --seed 0
 mise exec -- mix docs --warnings-as-errors
 mise exec -- mix hex.build
+mise exec -- mix hex.publish --dry-run --yes
 ```
 
 ExDoc is a development-only dependency. If your shell sets `MIX_ENV=test` or
@@ -80,16 +81,22 @@ ExDoc is a development-only dependency. If your shell sets `MIX_ENV=test` or
 `mix test` selects the test environment automatically when no override is set.
 
 Review `doc/index.html` for the README, public API, changelog, and testing guide.
-Inspect the generated `einops-0.1.0.tar` archive to confirm the package name,
+Inspect the generated package archive to confirm the package name,
 version, MIT license, Nx dependency, source files, documentation, and quickstart
-example. `mix hex.build` creates a local archive without publishing it.
+example. The archive version must match `mix.exs` and the changelog.
+`mix hex.build` creates a local archive. `mix hex.publish --dry-run --yes`
+checks the publication artifacts without uploading the package or
+documentation or requiring an interactive confirmation.
 
-Keep the changelog's `0.1.0` entry marked unreleased and the README's Hex
-installation example conditional until publication succeeds. Package building,
-release tagging, and Hex publication are separate steps; these preflight
-commands perform the checks and build only.
-Documentation source links target the planned `v0.1.0` tag and become available
-when that tag is created.
+Documentation source links use the Git tag matching the version in `mix.exs`,
+such as `v0.1.0`. Before publication, confirm that the tag points to the commit
+used to build the archive. Release tagging and Hex publication are separate
+steps from these preflight checks.
+
+The GitHub release workflow publishes only `v0.1.0`, after CI succeeds for a
+push to this repository's current `main` commit. It verifies the tag's commit
+and leaves existing releases unchanged. It uses GitHub's job token for the
+source release; Hex publication requires a separate authenticated Hex account.
 
 ## Python value and shape coverage
 
