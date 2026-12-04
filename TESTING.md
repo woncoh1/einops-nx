@@ -93,6 +93,11 @@ such as `v0.1.0`. Before publication, confirm that the tag points to the commit
 used to build the archive. Release tagging and Hex publication are separate
 steps from these preflight checks.
 
+The GitHub release workflow publishes only `v0.1.0`, after CI succeeds for a
+push to this repository's current `main` commit. It verifies the tag's commit
+and leaves existing releases unchanged. It uses GitHub's job token for the
+source release; Hex publication requires a separate authenticated Hex account.
+
 ## Python value and shape coverage
 
 | Operation | Python cases | Coverage |

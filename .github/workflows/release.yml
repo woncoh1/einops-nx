@@ -1,0 +1,76 @@
+name: Release v0.1.0
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'woncoh1/einops-nx' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Publish the v0.1.0 GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          release_tag=v0.1.0
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$RELEASE_SHA" ]]
+
+          if ! git grep -Fq '@version "0.1.0"' -- mix.exs; then
+            echo "Skipping: this workflow only publishes v0.1.0."
+            exit 0
+          fi
+
+          main_sha=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [[ "$main_sha" != "$RELEASE_SHA" ]]; then
+            echo "Skipping: main has moved beyond this CI run."
+            exit 0
+          fi
+
+          existing_release=$(gh api --paginate "repos/$GH_REPO/releases" \
+            --jq '.[] | select(.tag_name == "v0.1.0") | .id')
+          if [[ -n "$existing_release" ]]; then
+            echo "Skipping: the v0.1.0 release already exists."
+            exit 0
+          fi
+
+          existing_tag=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$release_tag" \
+            --jq '.[] | select(.ref == "refs/tags/v0.1.0") | .object.sha')
+          if [[ -z "$existing_tag" ]]; then
+            gh api "repos/$GH_REPO/git/refs" --method POST \
+              -f "ref=refs/tags/$release_tag" -f "sha=$RELEASE_SHA" --silent
+          fi
+
+          tagged_commit=$(gh api "repos/$GH_REPO/commits/tags/$release_tag" --jq .sha)
+          if [[ "$tagged_commit" != "$RELEASE_SHA" ]]; then
+            echo "::error::The existing tag points to a different commit."
+            exit 1
+          fi
+
+          gh release create "$release_tag" --verify-tag --target "$RELEASE_SHA" \
+            --title "$release_tag" --notes-file .github/release-notes/v0.1.0.md --latest
