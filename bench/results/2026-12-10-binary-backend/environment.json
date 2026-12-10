@@ -1,0 +1,67 @@
+{
+  "arguments": [
+    "--output",
+    "bench/results/2026-12-10-binary-backend"
+  ],
+  "backend": "Nx.BinaryBackend",
+  "compiler": "Nx.Defn.Evaluator",
+  "configuration": {
+    "time": 3.0,
+    "warmup": 1.0,
+    "parallel": 1,
+    "memory_time": 1.0,
+    "exclude_outliers": false,
+    "measure_function_call_overhead": false,
+    "max_sample_size": 1000000
+  },
+  "cpu_quota": null,
+  "finished_at_utc": "2026-12-10T00:06:19.416800Z",
+  "memory_limit": null,
+  "memory_metric": "BEAM process heap allocations; excludes off-heap tensor payloads",
+  "mix_env": "dev",
+  "scenario_count": 86,
+  "schedulers_online": 4,
+  "shapes": {
+    "large": [
+      16,
+      128,
+      512
+    ],
+    "medium": [
+      8,
+      64,
+      128
+    ],
+    "small": [
+      2,
+      8,
+      16
+    ]
+  },
+  "source_revision": "b8f42133ca7736ce7eea810f56201ba1f456e369",
+  "source_sha256": {
+    "bench/run.exs": "4b0be1a426ab6f17ab8dccb56e231cfa74a07ae6fbb4c8f1d34fa45ac1352671",
+    "lib/einops.ex": "c0a5f3e303142b5bbc171346e82ee9e30b65e577896d08549c1972bdd1d487e1",
+    "lib/einops/error.ex": "e8393e628b191e5d8aa70b9a6cb3c88be0873099be3f3b19d46862215c6a3f34",
+    "lib/einops/pattern.ex": "189125d5b0327d53f1b39cfc52377687cae77eeb9b86643d2c09dbeb561ab829",
+    "lib/einops/plan.ex": "6f7d57a755a8b19a2cb269d224db8a835bc482f988d4197f182de29b0436ee05",
+    "mix.exs": "9c1a4dd3af0bdd50ae2db913aa35ef6df7b7cc9fcfe4d75b05aa174460b2754e",
+    "mix.lock": "8148a38adf68c8a51c31c4156fdd24849a7c4a736c4dad7769dd19a4370352e4"
+  },
+  "started_at_utc": "2026-12-09T23:59:10.715531Z",
+  "system": {
+    "erlang": "29.1.3",
+    "os": "Linux",
+    "elixir": "1.20.5",
+    "available_memory": "9.73 GB",
+    "cpu_speed": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "jit_enabled?": true,
+    "num_cores": 4
+  },
+  "type": "f32",
+  "versions": {
+    "benchee": "1.5.1",
+    "nx": "1.0.0"
+  },
+  "working_tree_dirty": true
+}

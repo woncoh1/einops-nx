@@ -16,15 +16,17 @@ defmodule Einops.MixProject do
       package: [
         licenses: ["MIT"],
         links: %{"GitHub" => @source_url},
-        files: ~w(lib examples mix.exs .formatter.exs README.md CHANGELOG.md TESTING.md LICENSE)
+        files:
+          ~w(lib examples bench/run.exs mix.exs .formatter.exs README.md BENCHMARKS.md CHANGELOG.md TESTING.md LICENSE)
       ],
       docs: [
         main: "readme",
         source_ref: "v#{@version}",
-        extras: ["README.md", "CHANGELOG.md", "TESTING.md"]
+        extras: ["README.md", "CHANGELOG.md", "TESTING.md", "BENCHMARKS.md"]
       ],
       deps: [
         {:nx, "~> 1.0.0"},
+        {:benchee, "~> 1.5.1", only: :dev, runtime: false},
         {:ex_doc, "~> 0.40.5", only: :dev, runtime: false}
       ],
       test_ignore_filters: [

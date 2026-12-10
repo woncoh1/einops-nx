@@ -2,6 +2,7 @@
 /deps/
 /cover/
 /doc/
+/bench/output/
 /erl_crash.dump
 /einops-*.tar
 *.ez
