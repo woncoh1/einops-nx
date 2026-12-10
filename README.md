@@ -65,6 +65,10 @@ ExDoc is a development dependency for building the documentation. The
 [release preflight](TESTING.md#release-preflight) also checks the generated docs
 and the local Hex package archive.
 
+Benchee is a development dependency for reproducible comparisons with direct Nx.
+See [BENCHMARKS.md](BENCHMARKS.md) for the commands, measurement limits, and
+recorded baseline. CI checks benchmark correctness without timing thresholds.
+
 ## API
 
 ```elixir

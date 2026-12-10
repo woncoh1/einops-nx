@@ -51,5 +51,10 @@ jobs:
           mix deps.get --check-locked
           mix docs --warnings-as-errors
 
+      - name: Check benchmark correctness
+        env:
+          MIX_ENV: dev
+        run: mix run bench/run.exs --check
+
       - name: Build Hex package
         run: mix hex.build
